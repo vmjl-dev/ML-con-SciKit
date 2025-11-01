@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Machine Learning con SciKit-Learn - Informe Académico</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="personal-info">
+                    <h1>Victor Jerez</h1>
+                    <p><strong>Cédula:</strong> 28001871</p>
+                </div>
+                <div class="title-section">
+                    <h1>Machine Learning con SciKit-Learn</h1>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="content-wrapper">
+            <nav class="table-of-contents">
+                <h3 class="toc-title">Índice de Contenidos</h3>
+                <ul class="toc-list">
+                    <li><a href="#introduccion">1. Introducción</a></li>
+                    <li><a href="#instalacion">2. Instalación y Configuración</a></li>
+                    <li><a href="#tipos-aprendizaje">3. Tipos de Aprendizaje</a>
+                        <ul>
+                            <li><a href="#supervisado">3.1 Aprendizaje Supervisado</a></li>
+                            <li><a href="#no-supervisado">3.2 Aprendizaje No Supervisado</a></li>
+                            <li><a href="#refuerzo">3.3 Aprendizaje por Refuerzo</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#flujo-trabajo">4. Flujo de Trabajo en ML</a>
+                        <ul>
+                            <li><a href="#carga-datos">4.1 Carga y Exploración</a></li>
+                            <li><a href="#preprocesamiento">4.2 Preprocesamiento</a></li>
+                            <li><a href="#modelado">4.3 Modelado</a></li>
+                            <li><a href="#evaluacion">4.4 Evaluación</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#algoritmos">5. Algoritmos Fundamentales</a></li>
+                    <li><a href="#metricas">6. Métricas de Evaluación</a></li>
+                    <li><a href="#pipeline">7. Pipeline de ML</a></li>
+                    <li><a href="#mejores-practicas">8. Mejores Prácticas</a></li>
+                    <li><a href="#conclusion">9. Conclusión</a></li>
+                </ul>
+            </nav>
+            
+            <main class="main-content">
+                <section id="introduccion">
+                    <h2>1. Introducción al Machine Learning</h2>
+                    <p>El <strong>Machine Learning</strong> (Aprendizaje Automático) constituye una rama fundamental de la inteligencia artificial que permite a los sistemas informáticos aprender patrones a partir de datos sin necesidad de ser programados explícitamente. Esta disciplina ha revolucionado numerosos campos, desde la medicina hasta las finanzas, gracias a su capacidad para extraer conocimiento de grandes volúmenes de información.</p>
+                    
+                    <p><strong>Scikit-Learn</strong> se ha consolidado como la biblioteca de referencia para la implementación de algoritmos de Machine Learning en Python, destacándose por su API consistente, documentación exhaustiva y eficiencia computacional. Desarrollada sobre NumPy, SciPy y matplotlib, proporciona un ecosistema completo para el desarrollo de soluciones de aprendizaje automático.</p>
+                    
+                    <div class="example-box">
+                        <h4>Características principales de Scikit-Learn:</h4>
+                        <ul>
+                            <li>Interfaz uniforme para todos los algoritmos</li>
+                            <li>Documentación extensa y ejemplos prácticos</li>
+                            <li>Optimización para rendimiento computacional</li>
+                            <li>Integración con el ecosistema científico de Python</li>
+                            <li>Código abierto y activamente mantenido</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section id="instalacion">
+                    <h2>2. Instalación y Configuración</h2>
+                    <p>La instalación de Scikit-Learn puede realizarse mediante diferentes gestores de paquetes de Python. A continuación se presentan los métodos más comunes:</p>
+                    
+                    <div class="code-block">
+# Instalación usando pip
+pip install scikit-learn
+
+# Instalación usando conda
+conda install scikit-learn
+
+# Instalación con dependencias completas
+pip install scikit-learn[alldeps]
+
+# Verificación de la instalación
+import sklearn
+print(f"Versión de Scikit-Learn: {sklearn.__version__}")
+                    </div>
+                    
+                    <p>Es fundamental verificar la compatibilidad con las versiones de Python y las dependencias. Scikit-Learn requiere Python 3.7 o superior y depende de bibliotecas como NumPy (≥1.14.6) y SciPy (≥1.1.0).</p>
+                </section>
+                
+                <section id="tipos-aprendizaje">
+                    <h2>3. Tipos de Aprendizaje en Machine Learning</h2>
+                    
+                    <h3 id="supervisado">3.1 Aprendizaje Supervisado</h3>
+                    <p>El aprendizaje supervisado implica entrenar modelos con datos etiquetados, donde cada ejemplo de entrenamiento está asociado con una respuesta conocida. Se divide principalmente en:</p>
+                    
+                    <div class="example-box">
+                        <h4>Clasificación</h4>
+                        <p>Predicción de categorías discretas. Ejemplos: detección de spam, diagnóstico médico, reconocimiento de imágenes.</p>
+                        
+                        <h4>Regresión</h4>
+                        <p>Predicción de valores continuos. Ejemplos: precios de viviendas, demanda de productos, tendencias temporales.</p>
+                    </div>
+                    
+                    <h3 id="no-supervisado">3.2 Aprendizaje No Supervisado</h3>
+                    <p>En el aprendizaje no supervisado, el modelo identifica patrones en datos sin etiquetar. Las principales técnicas incluyen:</p>
+                    
+                    <div class="example-box">
+                        <h4>Clustering</h4>
+                        <p>Agrupamiento de datos similares. Algoritmos: K-Means, DBSCAN, Clustering Jerárquico.</p>
+                        
+                        <h4>Reducción de Dimensionalidad</h4>
+                        <p>Simplificación de datos manteniendo su estructura esencial. Técnicas: PCA, t-SNE, UMAP.</p>
+                    </div>
+                    
+                    <h3 id="refuerzo">3.3 Aprendizaje por Refuerzo</h3>
+                    <p>El aprendizaje por refuerzo se basa en agentes que aprenden mediante interacción con un entorno, recibiendo recompensas o castigos por sus acciones. Aunque Scikit-Learn no se especializa en este paradigma, proporciona herramientas básicas para su implementación.</p>
+                </section>
+                
+                <section id="flujo-trabajo">
+                    <h2>4. Flujo de Trabajo en Machine Learning</h2>
+                    
+                    <h3 id="carga-datos">4.1 Carga y Exploración de Datos</h3>
+                    <p>El primer paso en cualquier proyecto de ML consiste en la carga y comprensión de los datos. Scikit-Learn proporciona datasets de ejemplo y herramientas para esta fase:</p>
+                    
+                    <div class="code-block">
+import pandas as pd
+import numpy as np
+from sklearn.datasets import load_iris
+
+# Cargar dataset de ejemplo
+iris = load_iris()
+X = iris.data  # Características
+y = iris.target  # Variable objetivo
+
+# Crear DataFrame para exploración
+df = pd.DataFrame(X, columns=iris.feature_names)
+df['target'] = y
+
+print("Dimensiones del dataset:", X.shape)
+print("\nEstadísticas descriptivas:")
+print(df.describe())
+                    </div>
+                    
+                    <h3 id="preprocesamiento">4.2 Preprocesamiento de Datos</h3>
+                    <p>El preprocesamiento es crucial para el éxito del modelo. Incluye normalización, manejo de valores faltantes y codificación de variables categóricas:</p>
+                    
+                    <div class="code-block">
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+
+# División en entrenamiento y prueba
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)
+
+# Estandarización de características
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+                    </div>
+                    
+                    <h3 id="modelado">4.3 Selección y Entrenamiento del Modelo</h3>
+                    <p>La elección del algoritmo depende del problema y la naturaleza de los datos. A continuación, un ejemplo con K-Vecinos Más Cercanos:</p>
+                    
+                    <div class="code-block">
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score
+
+# Crear y entrenar modelo
+knn = KNeighborsClassifier(n_neighbors=3)
+knn.fit(X_train_scaled, y_train)
+
+# Realizar predicciones
+y_pred = knn.predict(X_test_scaled)
+
+# Evaluar modelo
+accuracy = accuracy_score(y_test, y_pred)
+print(f"Precisión del modelo: {accuracy:.2f}")
+                    </div>
+                    
+                    <h3 id="evaluacion">4.4 Evaluación y Optimización</h3>
+                    <p>La evaluación rigurosa es esencial para garantizar la generalización del modelo. Scikit-Learn ofrece múltiples herramientas:</p>
+                    
+                    <div class="code-block">
+from sklearn.model_selection import cross_val_score, GridSearchCV
+
+# Validación cruzada
+scores = cross_val_score(knn, X_train_scaled, y_train, cv=5)
+print(f"Precisión CV: {scores.mean():.2f} (+/- {scores.std() * 2:.2f})")
+
+# Búsqueda de hiperparámetros
+param_grid = {'n_neighbors': range(1, 15)}
+grid_search = GridSearchCV(knn, param_grid, cv=5)
+grid_search.fit(X_train_scaled, y_train)
+print("Mejores parámetros:", grid_search.best_params_)
+                    </div>
+                </section>
+                
+                <section id="algoritmos">
+                    <h2>5. Algoritmos Fundamentales en Scikit-Learn</h2>
+                    
+                    <h3>Regresión Logística</h3>
+                    <p>Modelo lineal para problemas de clasificación, ampliamente utilizado por su interpretabilidad y eficiencia.</p>
+                    
+                    <div class="code-block">
+from sklearn.linear_model import LogisticRegression
+
+log_reg = LogisticRegression(max_iter=1000)
+log_reg.fit(X_train_scaled, y_train)
+                    </div>
+                    
+                    <h3>Máquinas de Vectores de Soporte (SVM)</h3>
+                    <p>Algoritmo poderoso para clasificación que encuentra el hiperplano óptimo de separación entre clases.</p>
+                    
+                    <div class="code-block">
+from sklearn.svm import SVC
+
+svm = SVC(kernel='rbf', C=1.0, gamma='scale')
+svm.fit(X_train_scaled, y_train)
+                    </div>
+                    
+                    <h3>Árboles de Decisión y Random Forest</h3>
+                    <p>Algoritmos basados en árboles que ofrecen excelente rendimiento y interpretabilidad.</p>
+                    
+                    <div class="code-block">
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.ensemble import RandomForestClassifier
+
+# Árbol de decisión
+dt = DecisionTreeClassifier(max_depth=3, random_state=42)
+dt.fit(X_train, y_train)
+
+# Random Forest
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+rf.fit(X_train, y_train)
+                    </div>
+                </section>
+                
+                <section id="metricas">
+                    <h2>6. Métricas de Evaluación</h2>
+                    
+                    <p>La selección de métricas apropiadas es fundamental para evaluar correctamente el rendimiento del modelo:</p>
+                    
+                    <div class="code-block">
+from sklearn.metrics import classification_report, confusion_matrix
+from sklearn.metrics import precision_score, recall_score, f1_score
+
+# Métricas para clasificación
+print(classification_report(y_test, y_pred))
+print("Matriz de confusión:")
+print(confusion_matrix(y_test, y_pred))
+
+# Métricas individuales
+precision = precision_score(y_test, y_pred, average='weighted')
+recall = recall_score(y_test, y_pred, average='weighted')
+f1 = f1_score(y_test, y_pred, average='weighted')
+
+print(f"Precisión: {precision:.2f}")
+print(f"Recall: {recall:.2f}")
+print(f"F1-Score: {f1:.2f}")
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Métricas para Problemas de Regresión:</h4>
+                        <ul>
+                            <li><strong>Error Cuadrático Medio (MSE):</strong> Penaliza errores grandes</li>
+                            <li><strong>Error Absoluto Medio (MAE):</strong> Interpretación directa</li>
+                            <li><strong>R²:</strong> Proporción de varianza explicada</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section id="pipeline">
+                    <h2>7. Pipeline de Machine Learning</h2>
+                    
+                    <p>Los pipelines permiten encapsular todo el flujo de procesamiento en un único objeto, facilitando la reproducibilidad y evitando data leakage:</p>
+                    
+                    <div class="code-block">
+from sklearn.pipeline import Pipeline
+from sklearn.feature_selection import SelectKBest
+from sklearn.decomposition import PCA
+
+# Crear pipeline completo
+pipeline = Pipeline([
+    ('scaler', StandardScaler()),
+    ('feature_selector', SelectKBest(k=2)),
+    ('classifier', KNeighborsClassifier(n_neighbors=5))
+])
+
+# Entrenar y evaluar pipeline
+pipeline.fit(X_train, y_train)
+pipeline_score = pipeline.score(X_test, y_test)
+print(f"Precisión del pipeline: {pipeline_score:.2f}")
+                    </div>
+                    
+                    <p>Los pipelines son especialmente útiles en combinación con GridSearchCV para optimizar hiperparámetros de todo el flujo de procesamiento.</p>
+                </section>
+                
+                <section id="mejores-practicas">
+                    <h2>8. Mejores Prácticas</h2>
+                    
+                    <div class="example-box">
+                        <h4>Preprocesamiento Adecuado</h4>
+                        <ul>
+                            <li>Estandarizar características para algoritmos sensibles a escala</li>
+                            <li>Manejar valores faltantes antes del entrenamiento</li>
+                            <li>Codificar variables categóricas apropiadamente</li>
+                            <li>Considerar el balanceo de clases en problemas desbalanceados</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Validación Rigurosa</h4>
+                        <ul>
+                            <li>Utilizar validación cruzada para estimaciones robustas</li>
+                            <li>Mantener conjunto de prueba completamente separado</li>
+                            <li>Considerar validación temporal en series de tiempo</li>
+                            <li>Usar métricas apropiadas para el problema</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h4>Evitar Sobreajuste</h4>
+                        <ul>
+                            <li>Utilizar regularización en modelos lineales</li>
+                            <li>Podar árboles de decisión</li>
+                            <li>Emplear early stopping en algoritmos iterativos</li>
+                            <li>Considerar ensemble methods como Random Forest</li>
+                        </ul>
+                    </div>
+                </section>
+                
+                <section id="conclusion">
+                    <h2>9. Conclusión</h2>
+                    
+                    <p>Scikit-Learn representa una herramienta fundamental en el ecosistema de Machine Learning, ofreciendo una implementación robusta y eficiente de algoritmos clásicos. Su diseño consistente y documentación exhaustiva lo convierten en la opción ideal tanto para educadores como para profesionales del campo.</p>
+                    
+                    <p>El éxito en proyectos de Machine Learning depende no solo del dominio técnico de las herramientas, sino también de una comprensión profunda de los fundamentos estadísticos y matemáticos que sustentan los algoritmos. Scikit-Learn facilita esta transición al proporcionar una API intuitiva sin sacrificar flexibilidad o poder computacional.</p>
+                    
+                    <p>Como recomendación final, se sugiere adoptar un enfoque iterativo en el desarrollo de modelos: comenzar con soluciones simples, evaluar rigurosamente y progresar gradualmente hacia arquitecturas más complejas según lo justifiquen los requisitos del problema y la disponibilidad de datos.</p>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>Unefa, Octubre de 2025 - Inteligencia Artificial</p>
+        </div>
+    </footer>
+</body>
+</html>
